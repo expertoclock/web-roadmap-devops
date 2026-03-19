@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en" class="dark-mode">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Production-Grade DevOps Roadmap | Bano Qabil Gujrat">
+    <meta name="author" content="Talha Asim">
+
+    <title>DevOps Nexus | Bano Qabil Gujrat</title>
+
+    <!-- Typography: Inter (UI) and Fira Code (Terminal/Code) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- External Icons (Phosphor Icons - Lightweight SVG library) -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Ambient Background Effects -->
+    <div class="ambient-glow primary-glow"></div>
+    <div class="ambient-glow secondary-glow"></div>
+    <div class="grid-overlay"></div>
+
+    <!-- Top Navigation -->
+    <nav class="glass-nav">
+        <div class="nav-left">
+            <div class="logo-mark">
+                <i class="ph-fill ph-terminal-window"></i>
+            </div>
+            <div class="brand-text">
+                <span class="org">Bano Qabil</span>
+                <span class="chapter">Gujrat / DevOps</span>
+            </div>
+        </div>
+        <div class="nav-right">
+            <div class="instructor-pill">
+                <img src="https://ui-avatars.com/api/?name=Umar+Mir&background=10b981&color=fff" alt="Instructor">
+                <div class="instr-info">
+                    <span class="label">Lead Instructor</span>
+                    <span class="name">Umar Mir</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="app-layout">
+
+        <!-- Hero Header -->
+        <header class="hero">
+            <div class="hero-content">
+                <div class="status-badge">
+                    <span class="blink-dot"></span> System Online
+                </div>
+                <h1>DevOps <span class="text-gradient">Architect</span> Roadmap</h1>
+                <p class="hero-sub">
+                    A masterclass curriculum designed to take you from <strong>Linux Fundamentals</strong> to
+                    <strong>Cloud Native Orchestration</strong>. Built for production engineering.
+                </p>
+
+                <!-- Dynamic Stats Dashboard -->
+                <div class="stats-dashboard">
+                    <div class="stat-card">
+                        <span class="stat-value" id="stat-modules">0</span>
+                        <span class="stat-label">Modules</span>
+                    </div>
+                    <div class="vert-divider"></div>
+                    <div class="stat-card">
+                        <span class="stat-value" id="stat-hours">0</span>
+                        <span class="stat-label">Total Hours</span>
+                    </div>
+                    <div class="vert-divider"></div>
+                    <div class="stat-card">
+                        <span class="stat-value">Adv</span>
+                        <span class="stat-label">Level</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Control Bar (Search & Filter) -->
+        <section class="controls-bar">
+            <div class="search-container">
+                <i class="ph ph-magnifying-glass"></i>
+                <input type="text" id="searchInput" placeholder="Search commands, tools, or concepts..." autocomplete="off">
+            </div>
+
+            <div class="filter-group" id="filterContainer">
+                <!-- Filters injected via JS: [All] [Linux] [Docker] [K8s] -->
+                <button class="filter-chip active" data-filter="all">All Systems</button>
+            </div>
+        </section>
+
+        <!-- Main Content Grid -->
+        <div id="roadmapGrid" class="roadmap-grid">
+            <!-- Skeleton Loader (Visible while fetching JSON) -->
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+        </div>
+
+    </main>
+
+    <!-- Footer Console -->
+    <footer class="console-footer">
+        <div class="console-line">
+            <span class="prompt">talha@class:~$</span>
+            <span class="cursor">_</span>
+        </div>
+        <div class="version-tag">v2.4.0-stable</div>
+    </footer>
+
+    <!--
+      === THE SUPER-MODAL (Lightbox) ===
+      This is the complex part. It has a Sidebar and Tabs.
+    -->
+    <div class="modal-backdrop" id="modalOverlay">
+        <div class="modal-window">
+
+            <!-- Modal Header -->
+            <header class="modal-header">
+                <div class="mh-left">
+                    <div class="modal-icon-box" id="mIcon"></div>
+                    <div class="mh-titles">
+                        <h2 id="mTitle">Topic Title</h2>
+                        <div class="meta-tags">
+                            <span class="meta-tag time" id="mTime"><i class="ph ph-clock"></i> --h</span>
+                            <span class="meta-tag level" id="mLevel"><i class="ph ph-stairs"></i> --</span>
+                        </div>
+                    </div>
+                </div>
+                <button class="close-btn" id="closeBtn"><i class="ph ph-x"></i></button>
+            </header>
+
+            <!-- Modal Layout: Sidebar + Content -->
+            <div class="modal-layout">
+
+                <!-- Tab Navigation (Left Side in Modal) -->
+                <aside class="modal-sidebar">
+                    <nav class="tab-nav">
+                        <button class="tab-btn active" data-tab="syllabus">
+                            <i class="ph ph-list-dashes"></i> Syllabus
+                        </button>
+                        <button class="tab-btn" data-tab="commands">
+                            <i class="ph ph-terminal-window"></i> Key Commands
+                        </button>
+                        <button class="tab-btn" data-tab="labs">
+                            <i class="ph ph-flask"></i> Lab Exercises
+                        </button>
+                        <button class="tab-btn" data-tab="resources">
+                            <i class="ph ph-link"></i> Resources
+                        </button>
+                    </nav>
+                </aside>
+
+                <!-- Tab Content Area (Right Side in Modal) -->
+                <div class="modal-content-area">
+
+                    <!-- View 1: Syllabus -->
+                    <div class="tab-pane active" id="view-syllabus">
+                        <div class="pane-header">What you will learn</div>
+                        <div class="topic-list" id="inject-syllabus"></div>
+                    </div>
+
+                    <!-- View 2: Commands -->
+                    <div class="tab-pane" id="view-commands">
+                        <div class="pane-header">Essential CLI Operations</div>
+                        <div class="code-container" id="inject-commands"></div>
+                    </div>
+
+                    <!-- View 3: Labs -->
+                    <div class="tab-pane" id="view-labs">
+                        <div class="pane-header">Hands-on Challenges</div>
+                        <div class="lab-list" id="inject-labs"></div>
+                    </div>
+
+                     <!-- View 4: Resources -->
+                     <div class="tab-pane" id="view-resources">
+                        <div class="pane-header">Documentation & Links</div>
+                        <div class="resource-list" id="inject-resources"></div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
